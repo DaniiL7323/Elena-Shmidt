@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Елена Шмидт — PRO РЕСУРС · Health Coach &amp; Супплементолог</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d0e;
+      --surface: #131719;
+      --surface-2: #1a2023;
+      --ink: #f5f1ea;
+      --muted: #a6a29a;
+      --gold: #d6b37c;
+      --gold-soft: rgba(214, 179, 124, 0.16);
+      --line: rgba(245, 241, 234, 0.12);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 80% 8%, rgba(214, 179, 124, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 72%, rgba(92, 130, 126, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .wrap { width: min(1200px, 92vw); margin: 0 auto; }
+
+    .line-progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0;
+      background: linear-gradient(90deg, transparent, var(--gold), #fff3dc);
+      z-index: 120;
+    }
+
+    header { position: sticky; top: 14px; z-index: 60; margin-top: 14px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 22px; border-radius: 999px;
+      background: rgba(19, 23, 25, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none; font-weight: 600;
+    }
+    .logo em { color: var(--gold); font-style: italic; }
+    .menu { display: flex; gap: 24px; list-style: none; }
+    .menu a {
+      color: var(--muted); text-decoration: none; font-size: 0.88rem;
+      letter-spacing: 0.04em; transition: color 0.25s;
+    }
+    .menu a:hover { color: var(--gold); }
+
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px; text-decoration: none;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer; border: none;
+      transition: transform 0.28s, box-shadow 0.28s, background 0.28s;
+    }
+    .pill-gold {
+      background: linear-gradient(135deg, #e2c391, #b88e52);
+      color: #0e1011;
+      box-shadow: 0 10px 28px rgba(214, 179, 124, 0.24);
+    }
+    .pill-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(214, 179, 124, 0.34); }
+    .pill-dark {
+      background: transparent; color: var(--ink); border: 1px solid var(--line);
+    }
+    .pill-dark:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero {
+      padding: 58px 0 44px;
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
+    }
+    .kicker {
+      color: var(--gold); font-size: 0.78rem; letter-spacing: 0.18em;
+      text-transform: uppercase; font-weight: 600; margin-bottom: 16px;
+    }
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1.02;
+    }
+    h1 { font-size: clamp(3rem, 6.2vw, 5.2rem); margin-bottom: 20px; }
+    h1 i { color: var(--gold); }
+    .lead { color: var(--muted); font-size: 1.04rem; max-width: 54ch; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    }
+    .metric { background: var(--surface); padding: 18px; }
+    .metric strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold); font-weight: 600; }
+    .metric span { font-size: 0.82rem; color: var(--muted); }
+
+    .frame {
+      position: relative; border-radius: 28px; overflow: hidden;
+      border: 1px solid var(--line); aspect-ratio: 4 / 5; cursor: zoom-in;
+      background: var(--surface);
+    }
+    .frame::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11, 13, 14, 0.86) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      display: block; transition: transform 0.8s cubic-bezier(.22,.61,.36,1);
+    }
+    .frame:hover img { transform: scale(1.05); }
+    .frame-caption { position: absolute; left: 22px; right: 22px; bottom: 22px; z-index: 2; }
+    .frame-caption strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 500; }
+    .frame-caption span { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    section { padding: 84px 0; border-top: 1px solid var(--line); }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 36px; }
+    .sec-head h2 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); }
+    .sec-head p { color: var(--muted); max-width: 44ch; font-size: 0.96rem; }
+
+    /* Personal short story banner */
+    .story-banner {
+      background: linear-gradient(135deg, rgba(214, 179, 124, 0.14), rgba(19, 23, 25, 0.95));
+      border: 1px solid rgba(214, 179, 124, 0.35);
+      border-radius: 28px;
+      padding: clamp(28px, 5vw, 52px);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .story-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .story-tag {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(11, 13, 14, 0.6);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+    .story-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      line-height: 1.18;
+      color: var(--ink);
+    }
+    .story-quote em { color: var(--gold); font-style: italic; }
+
+    /* 3-column story grid */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .story-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .num { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; color: var(--gold); line-height: 1; }
+    .story-card h3 { font-size: 1.9rem; margin-bottom: 10px; }
+    .story-card p, .story-card li { color: var(--muted); font-size: 0.95rem; }
+    .story-card ul { padding-left: 18px; display: grid; gap: 6px; margin-top: 8px; }
+
+    .essays { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .essay {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 34px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .essay .tag { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; display: block; }
+    .essay h3 { font-size: 2.1rem; margin-bottom: 14px; }
+    .essay p, .essay li { color: var(--muted); font-size: 0.95rem; }
+    .essay ul { padding-left: 18px; display: grid; gap: 8px; margin-top: 8px; }
+    .essay a { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+    .kit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .kit-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .kit-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .kit-card h3 { font-size: 1.95rem; color: var(--ink); }
+    .kit-card p { color: var(--muted); font-size: 0.94rem; }
+    .kit-card a { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+    .mag-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .mag-photo {
+      border-radius: 20px; overflow: hidden; border: 1px solid var(--line);
+      aspect-ratio: 3 / 4; cursor: zoom-in; background: var(--surface);
+    }
+    .mag-photo img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      display: block; transition: transform 0.65s ease;
+    }
+    .mag-photo:hover img { transform: scale(1.06); }
+
+    .contact-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 36px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(26px, 4vw, 48px);
+    }
+    .links-stack { display: grid; gap: 10px; margin-top: 22px; }
+    .link-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 18px; border-radius: 14px; border: 1px solid var(--line);
+      text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.92rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .link-row:hover { border-color: var(--gold); transform: translateX(4px); }
+    .link-row span { color: var(--gold); font-size: 0.86rem; }
+
+    .form-dark { display: grid; gap: 12px; }
+    .form-dark input, .form-dark select, .form-dark textarea {
+      width: 100%; padding: 14px 16px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      font-family: inherit; font-size: 0.95rem;
+    }
+    .form-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+
+    .lb {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+      display: none; align-items: center; justify-content: center; padding: 24px; z-index: 200;
+    }
+    .lb.open { display: flex; }
+    .lb img { max-width: min(920px, 92vw); max-height: 86vh; border-radius: 18px; object-fit: contain; }
+
+    .fade { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade.in { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center; padding: 42px 0 60px; color: var(--muted); font-size: 0.86rem;
+      border-top: 1px solid var(--line); display: grid; gap: 6px;
+    }
+
+    @media (max-width: 960px) {
+      .hero, .essays, .kit-grid, .contact-box, .story-banner, .story-grid { grid-template-columns: 1fr; }
+      .mag-grid { grid-template-columns: repeat(2, 1fr); }
+      .menu { display: none; }
+    }
+    @media (max-width: 560px) {
+      .metrics, .mag-grid, .form-btns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="line-progress" id="lineProgress"></div>
+
+  <header class="wrap">
+    <nav class="topbar">
+      <a class="logo" href="#">Elena <em>Shmidt</em></a>
+      <ul class="menu">
+        <li><a href="#story">История</a></li>
+        <li><a href="#concept">Концепция здоровья</a></li>
+        <li><a href="#kit">Аптечка</a></li>
+        <li><a href="#gallery">Кадры</a></li>
+        <li><a href="#contact">Связь</a></li>
+      </ul>
+      <a class="pill-btn pill-gold" href="https://coral.club/7450710.html" target="_blank" rel="noopener">Магазин −20%</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top:none;">
+      <div class="fade">
+        <div class="kicker">PRO РЕСУРС ШМИДТ · HEALTH COACH · СУППЛЕМЕНТОЛОГ</div>
+        <h1>Ресурс, здоровье и <i>другой ритм</i></h1>
+        <p class="lead">
+          Елена Шмидт — эксперт и консультант в области ЗОЖ, топ-лидер Coral Club.
+          Системное восстановление организма для семьи и честный путь к доходу без выгорания.
+        </p>
+        <div class="cta-row">
+          <a class="pill-btn pill-gold" href="#contact">Записаться на разбор</a>
+          <a class="pill-btn pill-dark" href="https://t.me/vyzov_shmidt" target="_blank" rel="noopener">Telegram-канал</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>2023</strong><span>Старт в Coral Club</span></div>
+          <div class="metric"><strong>−20%</strong><span>Регистрация в клуб</span></div>
+          <div class="metric"><strong>24/7</strong><span>Поддержка команды</span></div>
+        </div>
+      </div>
+
+      <div class="frame fade" data-lb="assets/hero.jpg">
+        <img src="assets/hero.jpg" alt="Елена Шмидт" />
+        <div class="frame-caption">
+          <span>Москва · Coral Club</span>
+          <strong>Елена Шмидт</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="fade">
+      <div class="story-banner">
+        <div>
+          <div class="kicker">Моя небольшая история</div>
+          <h2 style="font-size:clamp(2.2rem, 3.8vw, 3.2rem); margin-bottom:12px;">Через что я прошла</h2>
+          <div class="story-tags">
+            <span class="story-tag">Смерть мужа</span>
+            <span class="story-tag">Смерть мамы</span>
+            <span class="story-tag">Переезд</span>
+            <span class="story-tag">Стрессы</span>
+          </div>
+        </div>
+        <div>
+          <p class="story-quote">
+            «Итого — прожила и живу дальше. Помогаю людям! <em>Давай вместе пойдём дальше.</em> Я помогу тебе, а ты мне.»
+          </p>
+          <div style="margin-top:20px;">
+            <a class="pill-btn pill-gold" href="#contact">Написать Елене</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <div>
+            <div class="num">01</div>
+            <h3>Почему пришла</h3>
+            <p>Официальная медицина не давала устойчивого результата ни детям, ни мне самой.</p>
+            <ul>
+              <li>Частые болезни детей, аллергии, дерматиты</li>
+              <li>Псориаз, головные боли, эндометриоз, истощение</li>
+              <li>Потеря мужа после долгих поисков по клиникам</li>
+            </ul>
+          </div>
+          <div style="color:var(--gold); font-size:0.85rem;">Вопрос: что мы упускаем?</div>
+        </article>
+
+        <article class="story-card">
+          <div>
+            <div class="num">02</div>
+            <h3>Coral Club (2023)</h3>
+            <p>Дом был завален разными банками, но сработал именно комплексный системный подход, чистые составы и пошаговое восстановление.</p>
+          </div>
+          <div style="color:var(--gold); font-size:0.85rem;">Семья: кожа, сон, энергия, аллергии</div>
+        </article>
+
+        <article class="story-card">
+          <div>
+            <div class="num">03</div>
+            <h3>Академия и миссия</h3>
+            <p>Отучилась в Академии супплементологии (первая и единственная в РФ кафедра). Два фундамента: здоровье и команда партнёров.</p>
+          </div>
+          <div style="color:var(--gold); font-size:0.85rem;">Системная поддержка 24/7</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="concept" class="fade">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Система восстановления</div>
+          <h2>Концепция здоровья и щёлочная вода</h2>
+        </div>
+        <p>Комплексный пошаговый подход к организму: от ежедневной гидратации до глубокого клеточного питания.</p>
+      </div>
+
+      <div class="essays">
+        <article class="essay">
+          <div>
+            <span class="tag">01 / Система</span>
+            <h3>Концепция здоровья</h3>
+            <p>Организм — это единая система, которой важна последовательность шагов:</p>
+            <ul>
+              <li><strong>Напоить</strong> — качественная гидратация каждый день.</li>
+              <li><strong>Очистить</strong> — бережная поддержка выделительных систем и детокс.</li>
+              <li><strong>Накормить</strong> — восполнение нутриентов, витаминов и минералов.</li>
+              <li><strong>Защитить</strong> — антиоксидантная поддержка и сильный иммунитет.</li>
+            </ul>
+          </div>
+          <a href="https://t.me/vyzov_shmidt/2247" target="_blank" rel="noopener">Читать пост о концепции здоровья →</a>
+        </article>
+
+        <article class="essay">
+          <div>
+            <span class="tag">02 / Гидратация</span>
+            <h3>Щёлочная вода (Корал Майн)</h3>
+            <p>Основа ежедневного ресурса — слабощелочная минерализованная вода с 72 микро- и макроэлементами.</p>
+            <ul>
+              <li>Улучшает усвоение воды на клеточном уровне и поддерживает водно-солевой баланс.</li>
+              <li>При первых признаках простуды пакетик опускают в тёплую воду (200–300 мл) и через 15 минут пьют до 4 стаканов в день.</li>
+            </ul>
+          </div>
+          <a href="https://ru.coral.club/shop/koral-mayn-silver.html?offer=2200&REF_CODE=277806000710" target="_blank" rel="noopener">Открыть Корал Майн →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="kit" class="fade">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">PRO РЕСУРС ШМИДТ</div>
+          <h2>Аптечка: базовый набор</h2>
+        </div>
+        <p>Подборка из личного опыта на период простуд. Не является лекарством; при острых состояниях обратитесь к врачу.</p>
+      </div>
+
+      <div class="kit-grid">
+        <div class="kit-card">
+          <div>
+            <h3>Корал Майн</h3>
+            <p>Слабощелочная вода с 72 микро- и макроэлементами. Пакетик на 200–300 мл тёплой воды, через 15 минут — до 4 стаканов в день.</p>
+          </div>
+          <a href="https://ru.coral.club/shop/koral-mayn-silver.html?offer=2200&REF_CODE=277806000710" target="_blank" rel="noopener">Открыть в каталоге →</a>
+        </div>
+        <div class="kit-card">
+          <div>
+            <h3>H-500</h3>
+            <p>Антиоксидант и детокс-поддержка. 2–4 раза в сутки отдельно от еды (за 20–30 минут до).</p>
+          </div>
+          <a href="https://ru.coral.club/shop/h-500.html?offer=91800&REF_CODE=277806000710" target="_blank" rel="noopener">Открыть в каталоге →</a>
+        </div>
+        <div class="kit-card">
+          <div>
+            <h3>Pau D’Arco</h3>
+            <p>Кора муравьиного дерева с селеном и лапахолом — растительная поддержка в сезон простуд.</p>
+          </div>
+          <a href="https://ru.coral.club/shop/pau-d-arco-with-selenium.html?offer=2153&REF_CODE=277806000710" target="_blank" rel="noopener">Открыть в каталоге →</a>
+        </div>
+        <div class="kit-card">
+          <div>
+            <h3>Солодка</h3>
+            <p>Экстракт корня солодки с имбирём для дыхательных путей и ЖКТ. По 2 капсулы 2–5 раз в день или как тёплый чай.</p>
+          </div>
+          <a href="https://coralclub.ru/shop/coral-licorice.html?app_redirect=y&REF_CODE=277806000710" target="_blank" rel="noopener">Открыть в каталоге →</a>
+        </div>
+      </div>
+
+      <div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+        <span style="color:var(--muted); font-size:0.92rem;">Регистрация по ссылке даёт 20% скидку и сопровождение 24/7.</span>
+        <a class="pill-btn pill-gold" href="https://coral.club/7450710.html" target="_blank" rel="noopener">Купить весь набор со скидкой</a>
+      </div>
+    </section>
+
+    <section id="gallery" class="fade">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Визуальный дневник</div>
+          <h2>Кадры</h2>
+        </div>
+        <p>Нажми на фото для просмотра в полном размере.</p>
+      </div>
+      <div class="mag-grid">
+        <div class="mag-photo" data-lb="assets/red.jpg"><img src="assets/red.jpg" alt="Елена в красном пиджаке" /></div>
+        <div class="mag-photo" data-lb="assets/mountains.jpg"><img src="assets/mountains.jpg" alt="Горы" /></div>
+        <div class="mag-photo" data-lb="assets/casual.jpg"><img src="assets/casual.jpg" alt="Образ дня" /></div>
+        <div class="mag-photo" data-lb="assets/view.jpg"><img src="assets/view.jpg" alt="Панорама 360" /></div>
+      </div>
+    </section>
+
+    <section id="contact" class="fade">
+      <div class="contact-box">
+        <div>
+          <div class="kicker">Связь</div>
+          <h2 style="font-size:2.8rem; margin-bottom:10px;">Личный диалог</h2>
+          <p style="color:var(--muted);">Разбор по здоровью, подбор набора или старт в команде Coral Club.</p>
+          <div class="links-stack">
+            <a class="link-row" href="https://t.me/elena_shmidt_CC" target="_blank" rel="noopener">Telegram <span>@elena_shmidt_CC →</span></a>
+            <a class="link-row" href="tel:+79279806292">Телефон <span>+7 927 980 6292 →</span></a>
+            <a class="link-row" href="https://t.me/vyzov_shmidt" target="_blank" rel="noopener">Канал <span>t.me/vyzov_shmidt →</span></a>
+            <a class="link-row" href="https://coral.club/7450710.html" target="_blank" rel="noopener">Магазин <span>Скидка 20% →</span></a>
+          </div>
+        </div>
+
+        <form class="form-dark" id="darkForm">
+          <input type="text" id="dName" placeholder="Ваше имя" required />
+          <select id="dTopic">
+            <option value="Разбор по здоровью">Разбор по здоровью</option>
+            <option value="Доход и команда Coral Club">Доход и команда Coral Club</option>
+            <option value="Базовый набор (аптечка)">Базовый набор (аптечка)</option>
+          </select>
+          <textarea id="dMsg" rows="4" placeholder="Ваш вопрос..."></textarea>
+          <div class="form-btns">
+            <button class="pill-btn pill-gold" type="button" id="dTg">В Telegram</button>
+            <button class="pill-btn pill-dark" type="button" id="dWa">В WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="lb" id="lb"><img id="lbImg" src="" alt="" /></div>
+
+  <footer>
+    <div><strong>ИП Шмидт Елена Юрьевна</strong> · ОГРН 324730000068262</div>
+    <div>© 2026 Елена Шмидт · Health Coach | Супплементолог</div>
+  </footer>
+
+  <script>
+    const bar = document.getElementById('lineProgress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : '0%';
+    });
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lbImg');
+    document.querySelectorAll('[data-lb]').forEach(el => {
+      el.addEventListener('click', () => { lbImg.src = el.dataset.lb; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+
+    function msgText() {
+      const name = document.getElementById('dName').value.trim() || 'Гость';
+      const topic = document.getElementById('dTopic').value;
+      const msg = document.getElementById('dMsg').value.trim();
+      return `Здравствуйте, Елена! Меня зовут ${name}. Тема: ${topic}${msg ? `\n${msg}` : ''}`;
+    }
+    document.getElementById('dTg').addEventListener('click', () => {
+      window.open(`https://t.me/elena_shmidt_CC?text=${encodeURIComponent(msgText())}`, '_blank', 'noopener');
+    });
+    document.getElementById('dWa').addEventListener('click', () => {
+      window.open(`https://wa.me/79279806292?text=${encodeURIComponent(msgText())}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
